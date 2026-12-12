@@ -3,6 +3,10 @@
 This project follows [semantic versioning](https://semver.org). The collection is regenerated whenever the API
 document changes; a release is cut when its shape or the tooling changes.
 
+## Unreleased
+
+- Business flow 05 lists participations with status `applied` (creators who applied to an application campaign).
+
 ## 0.1.0
 
 First release, generated from API document version 1.0.0 (206 operations).

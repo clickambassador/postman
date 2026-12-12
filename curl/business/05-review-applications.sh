@@ -10,7 +10,7 @@ BASE="${CLICKAMBASSADOR_BASE_URL:-https://clickambassador.com}"
 : "${PARTICIPATION_ID:?set PARTICIPATION_ID}"
 
 # 1. participations.list: List a campaign's participants and applications
-curl -sS --fail-with-body -X GET "$BASE/api/v1/participations?campaignId=$CAMPAIGN_ID&status=pending_approval" \
+curl -sS --fail-with-body -X GET "$BASE/api/v1/participations?campaignId=$CAMPAIGN_ID&status=applied" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY"
 echo

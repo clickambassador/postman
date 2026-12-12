@@ -6,7 +6,7 @@
 @participationId = REPLACE_ME
 
 ### 1. participations.list: List a campaign's participants and applications
-GET {{baseUrl}}/api/v1/participations?campaignId={{campaignId}}&status=pending_approval
+GET {{baseUrl}}/api/v1/participations?campaignId={{campaignId}}&status=applied
 Accept: application/json
 Authorization: Bearer {{businessApiKey}}
 

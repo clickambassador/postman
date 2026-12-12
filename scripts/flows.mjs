@@ -93,7 +93,7 @@ export const flows = [
     slug: "review-applications",
     title: "Review the creators who applied to a campaign",
     steps: [
-      { op: "participations.list", query: { campaignId: "{campaignId}", status: "pending_approval" } },
+      { op: "participations.list", query: { campaignId: "{campaignId}", status: "applied" } },
       { op: "participations.approve", path: { id: "{participationId}" } },
       { op: "participations.reject", path: { id: "{participationId}" }, body: { note: "Not a fit for this campaign." } },
     ],
