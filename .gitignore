@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.zip
+notes.md
+.DS_Store
+# tokens for the JetBrains HTTP client
+http-client.private.env.json

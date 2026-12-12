@@ -1,0 +1,51 @@
+name: Sync spec
+on:
+  schedule:
+    - cron: "43 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: sync-spec
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch the live OpenAPI document and regenerate
+        run: |
+          node scripts/fetch-spec.mjs
+          node scripts/generate.mjs
+      - name: Anything changed?
+        id: changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "::notice::Already up to date with the live API document."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Tests
+        if: steps.changed.outputs.changed == 'true'
+        run: npm test
+      - name: Open or update the pull request
+        if: steps.changed.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B sync-spec
+          git add -A
+          git commit -m "Regenerate from the live API document" -m "$(git diff --cached --stat | tail -1)"
+          git push --force origin sync-spec
+          if [ -z "$(gh pr list --head sync-spec --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head sync-spec --base main --title "Regenerate from the live API document" \
+              --body "The API document at https://clickambassador.com/api/v1/openapi.json changed. This regenerates the collection, the .http files and the curl scripts from it. Opened by the sync-spec workflow; tests passed before it was opened."
+          fi

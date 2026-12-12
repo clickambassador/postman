@@ -1,0 +1,20 @@
+{
+  "name": "clickambassador-postman",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Postman collection, .http files and curl examples for the Click Ambassador API, generated from its OpenAPI document",
+  "license": "MIT",
+  "author": "Click Ambassador (https://clickambassador.com)",
+  "homepage": "https://clickambassador.com/developers",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "fetch": "node scripts/fetch-spec.mjs",
+    "generate": "node scripts/generate.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

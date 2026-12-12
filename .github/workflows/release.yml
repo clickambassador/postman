@@ -1,0 +1,55 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ github.ref_name }}
+      POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
+      POSTMAN_COLLECTION_UID: ${{ vars.POSTMAN_COLLECTION_UID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Generated files are up to date, tests pass
+        run: |
+          node scripts/generate.mjs
+          git diff --exit-code
+          npm test
+      - name: Build the archive
+        run: |
+          test "v$(node -p 'require("./package.json").version')" = "$VERSION"
+          zip -r -X "clickambassador-postman-${VERSION#v}.zip" clickambassador.postman_collection.json clickambassador.postman_environment.json http curl README.md LICENSE CHANGELOG.md
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            clickambassador-postman-*.zip
+            clickambassador.postman_collection.json
+            clickambassador.postman_environment.json
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v version="${VERSION#v}" '/^## /{on = ($2 == version)} on && !/^## /' CHANGELOG.md > notes.md
+          test -s notes.md
+      - name: Publish the GitHub Release
+        run: gh release create "$VERSION" clickambassador-postman-*.zip clickambassador.postman_collection.json clickambassador.postman_environment.json --title "$VERSION" --notes-file notes.md --verify-tag
+      - name: Update the collection in the Postman workspace
+        run: |
+          if [ -z "$POSTMAN_API_KEY" ] || [ -z "$POSTMAN_COLLECTION_UID" ]; then
+            echo "::notice::Not published to Postman: add the POSTMAN_API_KEY secret and the POSTMAN_COLLECTION_UID variable to publish (see README)."
+            exit 0
+          fi
+          jq '{collection: .}' clickambassador.postman_collection.json |
+            curl -sS --fail-with-body -X PUT "https://api.getpostman.com/collections/$POSTMAN_COLLECTION_UID" \
+              -H "X-Api-Key: $POSTMAN_API_KEY" -H "Content-Type: application/json" --data @- > /dev/null
+          echo "::notice::Collection updated in the Postman workspace."

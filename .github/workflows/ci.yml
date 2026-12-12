@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Generated files are up to date with the vendored spec
+        run: |
+          node scripts/generate.mjs
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - name: Tests (flows against the spec, curl scripts against a mock API)
+        run: npm test
+      - name: Shell scripts are clean
+        run: shellcheck -S warning curl/*/*.sh
