@@ -9,12 +9,12 @@ BASE="${CLICKAMBASSADOR_BASE_URL:-https://clickambassador.com}"
 
 # 1. campaigns.create: Create a draft campaign
 # A draft. Money is integer cents: cpmCents 500 pays 5.00 per thousand verified views.
-CAMPAIGN_ID=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/campaigns" \
+RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/campaigns" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "Content-Type: application/json" \
-  --data @- <<JSON | tee /dev/stderr | jq -r '.data.id'
+  --data @- <<JSON
 {
   "type": "clipping",
   "name": "Spring launch clips",
@@ -35,7 +35,9 @@ CAMPAIGN_ID=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/campaigns" \
 }
 JSON
 )
-echo "CAMPAIGN_ID=$CAMPAIGN_ID" >&2
+echo "$RESPONSE"
+CAMPAIGN_ID=$(jq -r '.data.id' <<<"$RESPONSE")
+echo "CAMPAIGN_ID=$CAMPAIGN_ID"
 
 # 2. campaigns.publish: Publish a draft campaign (dry run)
 # Is the draft complete? Changes nothing.

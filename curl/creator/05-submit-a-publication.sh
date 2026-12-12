@@ -26,12 +26,12 @@ JSON
 echo
 
 # 2. creator.publications.submit: Submit a published clip to a clipping campaign
-PUBLICATION_ID=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/creator/publications" \
+RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/creator/publications" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "Content-Type: application/json" \
-  --data @- <<JSON | tee /dev/stderr | jq -r '.data.id'
+  --data @- <<JSON
 {
   "campaignId": "$CAMPAIGN_ID",
   "socialAccountId": "$SOCIAL_ACCOUNT_ID",
@@ -39,7 +39,9 @@ PUBLICATION_ID=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/creator/publica
 }
 JSON
 )
-echo "PUBLICATION_ID=$PUBLICATION_ID" >&2
+echo "$RESPONSE"
+PUBLICATION_ID=$(jq -r '.data.id' <<<"$RESPONSE")
+echo "PUBLICATION_ID=$PUBLICATION_ID"
 
 # 3. creator.publications.get: One of the creator's publications with its view history
 curl -sS --fail-with-body -X GET "$BASE/api/v1/creator/publications/$PUBLICATION_ID" \

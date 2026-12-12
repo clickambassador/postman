@@ -34,12 +34,12 @@ echo
 # 3. orders.place: Order a creator's package and pay for it
 # Moves money.
 if [ "${CONFIRM_MONEY:-}" != "yes" ]; then echo "Stopping before a step that moves money. Set CONFIRM_MONEY=yes to go on." >&2; exit 0; fi
-ORDER_ID=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/orders" \
+RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/orders" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "Content-Type: application/json" \
-  --data @- <<JSON | tee /dev/stderr | jq -r '.data.order.id'
+  --data @- <<JSON
 {
   "packageId": "$PACKAGE_ID",
   "tierName": "Standard",
@@ -48,7 +48,9 @@ ORDER_ID=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/orders" \
 }
 JSON
 )
-echo "ORDER_ID=$ORDER_ID" >&2
+echo "$RESPONSE"
+ORDER_ID=$(jq -r '.data.order.id' <<<"$RESPONSE")
+echo "ORDER_ID=$ORDER_ID"
 
 # 4. orders.get: One package order
 curl -sS --fail-with-body -X GET "$BASE/api/v1/orders/$ORDER_ID" \

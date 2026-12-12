@@ -22,12 +22,12 @@ echo
 
 # 3. tokens.create: Create an API token
 # A read-only token for a reporting job. The secret is shown once.
-TOKEN_ID=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/tokens" \
+RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/tokens" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "Content-Type: application/json" \
-  --data @- <<JSON | tee /dev/stderr | jq -r '.data.token.id'
+  --data @- <<JSON
 {
   "name": "Reporting job",
   "scopes": [
@@ -37,7 +37,9 @@ TOKEN_ID=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/tokens" \
 }
 JSON
 )
-echo "TOKEN_ID=$TOKEN_ID" >&2
+echo "$RESPONSE"
+TOKEN_ID=$(jq -r '.data.token.id' <<<"$RESPONSE")
+echo "TOKEN_ID=$TOKEN_ID"
 
 # 4. tokens.revoke: Revoke an API token
 curl -sS --fail-with-body -X DELETE "$BASE/api/v1/tokens/$TOKEN_ID" \

@@ -9,12 +9,12 @@ BASE="${CLICKAMBASSADOR_BASE_URL:-https://clickambassador.com}"
 : "${CREATOR_ID:?set CREATOR_ID}"
 
 # 1. conversations.start: Find or open the conversation with a creator about a subject
-CONVERSATION_ID=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/conversations" \
+RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/conversations" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "Content-Type: application/json" \
-  --data @- <<JSON | tee /dev/stderr | jq -r '.data.id'
+  --data @- <<JSON
 {
   "creatorId": "$CREATOR_ID",
   "subject": {
@@ -23,7 +23,9 @@ CONVERSATION_ID=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/conversations"
 }
 JSON
 )
-echo "CONVERSATION_ID=$CONVERSATION_ID" >&2
+echo "$RESPONSE"
+CONVERSATION_ID=$(jq -r '.data.id' <<<"$RESPONSE")
+echo "CONVERSATION_ID=$CONVERSATION_ID"
 
 # 2. messages.send: Send a message to the creator
 curl -sS --fail-with-body -X POST "$BASE/api/v1/conversations/$CONVERSATION_ID/messages" \

@@ -221,10 +221,11 @@ export function curlFile(doc, flow) {
     if (step.body) command.push('-H "Content-Type: application/json"', "--data @- <<JSON");
     const [[name, path] = []] = Object.entries(step.save ?? {});
     let text = command.join(" \\\n  ");
-    if (name) text = `${shellName(name)}=$(${text}${step.body ? "" : " \\\n "} | tee /dev/stderr | jq -r '.${path}'`;
+    if (name) text = `RESPONSE=$(${text}`;
     lines.push(text);
     if (step.body) lines.push(JSON.stringify(step.body, null, 2).replace(VAR, (_, v) => "$" + shellName(v)), "JSON");
-    lines.push(...(name ? [")", `echo "${shellName(name)}=$${shellName(name)}" >&2`] : ["echo"]));
+    if (name) lines.push(")", 'echo "$RESPONSE"', `${shellName(name)}=$(jq -r '.${path}' <<<"$RESPONSE")`, `echo "${shellName(name)}=$${shellName(name)}"`);
+    else lines.push("echo");
   }
   return lines.join("\n") + "\n";
 }

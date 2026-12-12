@@ -8,29 +8,32 @@ BASE="${CLICKAMBASSADOR_BASE_URL:-https://clickambassador.com}"
 : "${CLICKAMBASSADOR_API_KEY:?set CLICKAMBASSADOR_API_KEY to a personal creator token (ca_cre_...)}"
 
 # 1. social_accounts.add: Add a social account
-SOCIAL_ACCOUNT_ID=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/creator/social-accounts" \
+RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/creator/social-accounts" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "Content-Type: application/json" \
-  --data @- <<JSON | tee /dev/stderr | jq -r '.data.id'
+  --data @- <<JSON
 {
   "platform": "tiktok",
   "account": "yourhandle"
 }
 JSON
 )
-echo "SOCIAL_ACCOUNT_ID=$SOCIAL_ACCOUNT_ID" >&2
+echo "$RESPONSE"
+SOCIAL_ACCOUNT_ID=$(jq -r '.data.id' <<<"$RESPONSE")
+echo "SOCIAL_ACCOUNT_ID=$SOCIAL_ACCOUNT_ID"
 
 # 2. social_accounts.verification.start: Get a code to prove an account is the creator's
 # Answers a code to put in the account's bio.
-CODE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/creator/social-accounts/$SOCIAL_ACCOUNT_ID/verification" \
+RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/creator/social-accounts/$SOCIAL_ACCOUNT_ID/verification" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
-  | tee /dev/stderr | jq -r '.data.code'
+  -H "Idempotency-Key: $(uuidgen)"
 )
-echo "CODE=$CODE" >&2
+echo "$RESPONSE"
+CODE=$(jq -r '.data.code' <<<"$RESPONSE")
+echo "CODE=$CODE"
 
 # 3. social_accounts.verification.check: Check the bio for the verification code
 # Run it once the code is in the bio.
