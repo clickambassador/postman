@@ -38,7 +38,7 @@ RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/creator/publications"
   "url": "https://www.tiktok.com/@yourhandle/video/7300000000000000000"
 }
 JSON
-)
+) || { echo "$RESPONSE" >&2; exit 1; }
 echo "$RESPONSE"
 PUBLICATION_ID=$(jq -r '.data.id' <<<"$RESPONSE")
 echo "PUBLICATION_ID=$PUBLICATION_ID"

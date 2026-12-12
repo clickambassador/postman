@@ -22,7 +22,7 @@ RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/conversations" \
   }
 }
 JSON
-)
+) || { echo "$RESPONSE" >&2; exit 1; }
 echo "$RESPONSE"
 CONVERSATION_ID=$(jq -r '.data.id' <<<"$RESPONSE")
 echo "CONVERSATION_ID=$CONVERSATION_ID"

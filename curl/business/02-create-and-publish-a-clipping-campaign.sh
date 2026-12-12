@@ -34,7 +34,7 @@ RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/campaigns" \
   "useDefaults": true
 }
 JSON
-)
+) || { echo "$RESPONSE" >&2; exit 1; }
 echo "$RESPONSE"
 CAMPAIGN_ID=$(jq -r '.data.id' <<<"$RESPONSE")
 echo "CAMPAIGN_ID=$CAMPAIGN_ID"

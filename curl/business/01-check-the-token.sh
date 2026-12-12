@@ -36,7 +36,7 @@ RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/tokens" \
   ]
 }
 JSON
-)
+) || { echo "$RESPONSE" >&2; exit 1; }
 echo "$RESPONSE"
 TOKEN_ID=$(jq -r '.data.token.id' <<<"$RESPONSE")
 echo "TOKEN_ID=$TOKEN_ID"

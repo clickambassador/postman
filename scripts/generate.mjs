@@ -224,7 +224,7 @@ export function curlFile(doc, flow) {
     if (name) text = `RESPONSE=$(${text}`;
     lines.push(text);
     if (step.body) lines.push(JSON.stringify(step.body, null, 2).replace(VAR, (_, v) => "$" + shellName(v)), "JSON");
-    if (name) lines.push(")", 'echo "$RESPONSE"', `${shellName(name)}=$(jq -r '.${path}' <<<"$RESPONSE")`, `echo "${shellName(name)}=$${shellName(name)}"`);
+    if (name) lines.push(') || { echo "$RESPONSE" >&2; exit 1; }', 'echo "$RESPONSE"', `${shellName(name)}=$(jq -r '.${path}' <<<"$RESPONSE")`, `echo "${shellName(name)}=$${shellName(name)}"`);
     else lines.push("echo");
   }
   return lines.join("\n") + "\n";

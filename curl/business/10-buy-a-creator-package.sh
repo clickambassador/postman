@@ -47,7 +47,7 @@ RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/orders" \
   "orderKey": "spring-launch-order-1"
 }
 JSON
-)
+) || { echo "$RESPONSE" >&2; exit 1; }
 echo "$RESPONSE"
 ORDER_ID=$(jq -r '.data.order.id' <<<"$RESPONSE")
 echo "ORDER_ID=$ORDER_ID"

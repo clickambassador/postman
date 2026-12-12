@@ -19,7 +19,7 @@ RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/creator/social-accoun
   "account": "yourhandle"
 }
 JSON
-)
+) || { echo "$RESPONSE" >&2; exit 1; }
 echo "$RESPONSE"
 SOCIAL_ACCOUNT_ID=$(jq -r '.data.id' <<<"$RESPONSE")
 echo "SOCIAL_ACCOUNT_ID=$SOCIAL_ACCOUNT_ID"
@@ -30,7 +30,7 @@ RESPONSE=$(curl -sS --fail-with-body -X POST "$BASE/api/v1/creator/social-accoun
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)"
-)
+) || { echo "$RESPONSE" >&2; exit 1; }
 echo "$RESPONSE"
 CODE=$(jq -r '.data.code' <<<"$RESPONSE")
 echo "CODE=$CODE"
