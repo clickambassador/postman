@@ -73,7 +73,8 @@ export function example(doc, schema, { all = false, name = "", depth = 0 } = {})
       if (schema.format === "date") return "2027-01-01";
       if (schema.format === "uri") return "https://example.com/" + (name || "page");
       if (schema.format === "email") return "name@example.com";
-      // shortcut: the document has four kinds of pattern (a hex colour, slugs, a media type); a new kind fails the tests, extend here then.
+      // shortcut: the document has five kinds of pattern (a country code, a hex colour, slugs, a media type); a new kind fails the tests, extend here then.
+      if (schema.pattern === "^[A-Z]{2}$") return "US";
       if (schema.pattern) return schema.pattern.includes("#") ? "#336699" : schema.pattern.includes("\\/") ? "video/mp4" : "example";
       if (/currency$/i.test(name)) return "USD";
       if (/^country$/i.test(name)) return "US";
