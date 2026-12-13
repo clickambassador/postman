@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "5c1f6d0e-3b7a-4c5e-9d57-c11ca0ba55ad",
     "name": "Click Ambassador API",
-    "description": "Every operation of the Click Ambassador API (208), by audience and area. Generated from API document version 1.0.0.\n\nSet `businessApiKey` (an organization token, `ca_org_...`) and/or `creatorApiKey` (a personal creator token, `ca_cre_...`) in the environment. Every request that changes something gets an `Idempotency-Key` header automatically. Money is integer cents.\n\nhttps://clickambassador.com/developers",
+    "description": "Every operation of the Click Ambassador API (222), by audience and area. Generated from API document version 1.0.0.\n\nSet `businessApiKey` (an organization token, `ca_org_...`) and/or `creatorApiKey` (a personal creator token, `ca_cre_...`) in the environment. Every request that changes something gets an `Idempotency-Key` header automatically. Money is integer cents.\n\nhttps://clickambassador.com/developers",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -198,10 +198,51 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL. Free.\n\nOperation `assets.create` · audience: business · scope: content:write · flags: mutates",
+                "description": "Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL; to store the file here first, see assets.upload_url. Free.\n\nOperation `assets.create` · audience: business · scope: content:write · flags: mutates",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"name\": \"Example name\",\n  \"kind\": \"video\",\n  \"url\": \"https://example.com/url\",\n  \"access\": \"downloadable\",\n  \"usageNotes\": \"Example usageNotes\",\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get an address to upload a file to",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/assets/upload-url",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "assets",
+                    "upload-url"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "To store a file (a raw video, an image, a logo) with Click Ambassador: call this, send the file with `PUT uploadUrl` and exactly the returned `headers` within the hour, then call assets.create with the returned `url`. Nothing is listed for creators until assets.create. Answers `unsupported` on a server without file storage. Free.\n\nOperation `assets.upload_url` · audience: business · scope: content:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileName\": \"Example fileName\",\n  \"contentType\": \"video/mp4\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -513,13 +554,20 @@
                     "v1",
                     "campaigns"
                   ],
-                  "query": [],
+                  "query": [
+                    {
+                      "key": "dry_run",
+                      "value": "false",
+                      "description": "Validate and answer as the real call would, changing nothing. The response carries `X-Dry-Run: true` and status 200.",
+                      "disabled": true
+                    }
+                  ],
                   "variable": []
                 },
-                "description": "Creates a draft clipping or ambassador campaign. Nothing is visible to creators and no money moves until the draft is funded and published with campaigns.publish. Fill the rest of the draft with campaigns.update.\n\nOperation `campaigns.create` · audience: business · scope: campaigns:write · flags: mutates",
+                "description": "Creates a draft clipping or ambassador campaign. Nothing is visible to creators and no money moves until the draft is funded and published with campaigns.publish. Fill the rest of the draft with campaigns.update. A draft may be incomplete, but a value that could never publish (a rate of zero, an unknown commission model) is refused here. Use dry_run to check the input without creating anything.\n\nOperation `campaigns.create` · audience: business · scope: campaigns:write · flags: mutates · supports dry_run=true",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {},\n  \"config\": {},\n  \"brief\": {},\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000,\n  \"type\": \"clipping\",\n  \"useDefaults\": false\n}",
+                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {\n    \"countries\": [],\n    \"platforms\": [],\n    \"minFollowers\": 1,\n    \"categories\": [],\n    \"requireVerifiedAccount\": false,\n    \"requireApproval\": false,\n    \"autoApprove\": false\n  },\n  \"config\": {\n    \"approval\": {\n      \"content\": \"off\",\n      \"maxRevisions\": 2\n    },\n    \"funding\": {\n      \"mode\": \"escrow\"\n    },\n    \"maxSpendPerDayCents\": 10000,\n    \"cpmCents\": 10000,\n    \"tiers\": [\n      {\n        \"fromViews\": 1,\n        \"cpmCents\": 10000\n      }\n    ],\n    \"cpmCentsByPlatform\": {},\n    \"viewWindowDays\": 1,\n    \"minQualifyingViews\": 0,\n    \"maxPayoutPerPublicationCents\": 10000,\n    \"maxPayoutPerCreatorCents\": 10000,\n    \"publicationBonusCents\": 0,\n    \"milestones\": [],\n    \"holdDays\": 7\n  },\n  \"brief\": {\n    \"objective\": \"Example objective\",\n    \"messaging\": \"Example messaging\",\n    \"requiredMentions\": [],\n    \"hashtags\": [],\n    \"prohibitedClaims\": [],\n    \"angles\": [],\n    \"lengthGuidance\": \"Example lengthGuidance\",\n    \"editingRequirements\": \"Example editingRequirements\",\n    \"platformNotes\": {},\n    \"disclosure\": \"Example disclosure\",\n    \"publicationInstructions\": \"Example publicationInstructions\",\n    \"exampleUrls\": []\n  },\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000,\n  \"type\": \"clipping\",\n  \"useDefaults\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -598,7 +646,7 @@
                 "description": "Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). A connected program's credentials cannot be written here.\n\nOperation `campaigns.update` · audience: business · scope: campaigns:write · flags: mutates, idempotent",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {},\n  \"config\": {},\n  \"brief\": {},\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000\n}",
+                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {\n    \"countries\": [],\n    \"platforms\": [],\n    \"minFollowers\": 1,\n    \"categories\": [],\n    \"requireVerifiedAccount\": false,\n    \"requireApproval\": false,\n    \"autoApprove\": false\n  },\n  \"config\": {\n    \"approval\": {\n      \"content\": \"off\",\n      \"maxRevisions\": 2\n    },\n    \"funding\": {\n      \"mode\": \"escrow\"\n    },\n    \"maxSpendPerDayCents\": 10000,\n    \"cpmCents\": 10000,\n    \"tiers\": [\n      {\n        \"fromViews\": 1,\n        \"cpmCents\": 10000\n      }\n    ],\n    \"cpmCentsByPlatform\": {},\n    \"viewWindowDays\": 1,\n    \"minQualifyingViews\": 0,\n    \"maxPayoutPerPublicationCents\": 10000,\n    \"maxPayoutPerCreatorCents\": 10000,\n    \"publicationBonusCents\": 0,\n    \"milestones\": [],\n    \"holdDays\": 7\n  },\n  \"brief\": {\n    \"objective\": \"Example objective\",\n    \"messaging\": \"Example messaging\",\n    \"requiredMentions\": [],\n    \"hashtags\": [],\n    \"prohibitedClaims\": [],\n    \"angles\": [],\n    \"lengthGuidance\": \"Example lengthGuidance\",\n    \"editingRequirements\": \"Example editingRequirements\",\n    \"platformNotes\": {},\n    \"disclosure\": \"Example disclosure\",\n    \"publicationInstructions\": \"Example publicationInstructions\",\n    \"exampleUrls\": []\n  },\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -751,7 +799,7 @@
                     }
                   ]
                 },
-                "description": "`managed`: Click Ambassador creates and runs the program. `referalli_connected`: a program the business already runs at Referalli; the credentials are tested with a live call first, stored encrypted and never returned. `external`: any other platform, described by its link template. A draft can take any source; after publication only the credentials of the same connected program can be replaced (send the same programId with new credentials). Free.\n\nOperation `campaigns.program.connect` · audience: business · scope: campaigns:write · flags: mutates, idempotent",
+                "description": "`managed`: Click Ambassador creates and runs the program. `referalli_connected`: a program the business already runs at Referalli; the credentials are tested with a live call first, stored encrypted and never returned. `external`: any other platform, described by its link template. A draft can take any source; after publication only the credentials of the same connected program can be replaced (send the same programId with new credentials). A Referalli API key needs the scopes programs:read, partners:write, links:write, referrals:read and commissions:read, plus referrals:write and billing:write unless `reportsOwnConversions` is true; payouts:read and webhooks:write are optional (payout status, and updates pushed instead of polled). A refusal names every missing scope at once. Free.\n\nOperation `campaigns.program.connect` · audience: business · scope: campaigns:write · flags: mutates, idempotent",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"source\": \"managed\"\n}",
@@ -1286,7 +1334,7 @@
                     }
                   ]
                 },
-                "description": "For a completed or cancelled campaign: sends the money paid in and not earned by creators back to the original payment methods, newest payment first, and lowers the budget by the same amount. Answers refundedCents 0 when nothing is left. Money returns to the business, so nothing counts against the daily spending cap, but money:write is still required.\n\nOperation `campaigns.refund` · audience: business · scope: finance:write, money:write · flags: mutates, moneyMovement"
+                "description": "For a completed or cancelled campaign: sends the money paid in and not earned by creators back to the original payment methods, newest payment first, and lowers the budget by the same amount. This also happens by itself once no earning of the campaign is still waiting out its hold, so calling it is only needed to get the money sooner. Answers refundedCents 0 when nothing is left. Money returns to the business, so nothing counts against the daily spending cap, but money:write is still required.\n\nOperation `campaigns.refund` · audience: business · scope: finance:write, money:write · flags: mutates, moneyMovement"
               },
               "response": []
             }
@@ -2347,6 +2395,233 @@
                   ]
                 },
                 "description": "A dispute with its subject, category, reason, status and the platform's resolution. Reads only.\n\nOperation `disputes.get` · audience: business · scope: finance:read · flags: idempotent"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Drafts",
+          "item": [
+            {
+              "name": "The drafts creators sent for review before posting",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/drafts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "drafts"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "25",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "campaignId",
+                      "value": "00000000-0000-4000-8000-000000000000",
+                      "disabled": false
+                    },
+                    {
+                      "key": "status",
+                      "value": "pending",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                },
+                "description": "For a clipping campaign whose `config.approval.content` is `first_post` or `every_post`: what creators plan to post (video link, caption, hashtags), every earlier version, and the brief checks. Filter `status=pending` for the review queue, oldest first. Reads only.\n\nOperation `drafts.list` · audience: business · scope: publications:read · flags: idempotent"
+              },
+              "response": []
+            },
+            {
+              "name": "One draft with every version and answer",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/drafts/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "drafts",
+                    ":id"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "The draft, its rounds and its brief checks. Reads only.\n\nOperation `drafts.get` · audience: business · scope: publications:read · flags: idempotent"
+              },
+              "response": []
+            },
+            {
+              "name": "Approve a draft for posting",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/drafts/:id/approve",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "drafts",
+                    ":id",
+                    "approve"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "The creator may now post it and submit the publication with this draft's id; one approved draft backs one publication. Needs the member to review content; moves no money. A note is optional.\n\nOperation `drafts.approve` · audience: business · scope: publications:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"note\": \"Example note\",\n  \"comments\": [\n    {\n      \"atSeconds\": 1,\n      \"text\": \"Example text\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Ask the creator to change a draft",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/drafts/:id/request-changes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "drafts",
+                    ":id",
+                    "request-changes"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "Sends the draft back with a note or comments (optionally at a second of the video); the creator answers with a new version. Allowed `config.approval.maxRevisions` times per draft, then it must be approved or rejected (409).\n\nOperation `drafts.request_changes` · audience: business · scope: publications:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"note\": \"Example note\",\n  \"comments\": [\n    {\n      \"atSeconds\": 1,\n      \"text\": \"Example text\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Reject a draft",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/drafts/:id/reject",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "drafts",
+                    ":id",
+                    "reject"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "Ends this draft with a reason the creator reads. The creator can send a different draft.\n\nOperation `drafts.reject` · audience: business · scope: publications:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"note\": \"Example note\",\n  \"comments\": [\n    {\n      \"atSeconds\": 1,\n      \"text\": \"Example text\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
               },
               "response": []
             }
@@ -4564,6 +4839,111 @@
               "response": []
             }
           ]
+        },
+        {
+          "name": "Webhooks",
+          "item": [
+            {
+              "name": "The addresses the organization's events are sent to",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/webhooks",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "webhooks"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Every webhook address with the event types it receives (an empty list means all). The signing secret is shown only when the address is created. Reads only.\n\nOperation `webhooks.list` · audience: business · scope: organization:read · flags: idempotent"
+              },
+              "response": []
+            },
+            {
+              "name": "Send the organization's events to an address",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/webhooks",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "webhooks"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "From now on every event of the organization's campaigns (or only the `events` listed) is sent as `POST` to the https address, as JSON `{id, type, data}`. Each request carries `Clickambassador-Signature: t=<unix seconds>,v1=<hex>`, where v1 is HMAC-SHA256 of `<t>.<raw body>` with the `secret` this call returns once: store it and check every request. Answer 2xx within 10 seconds; anything else is retried with growing delays up to 8 times, so the same `id` can arrive more than once. The address must be on the public internet. Ten addresses per organization.\n\nOperation `webhooks.create` · audience: business · scope: organization:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"https://example.com/url\",\n  \"events\": [\n    \"campaign.created\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Stop sending events to an address",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/webhooks/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "webhooks",
+                    ":id"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "Removes the address; events already queued for it are dropped. 404 when it is not the organization's.\n\nOperation `webhooks.delete` · audience: business · scope: organization:write · flags: mutates, idempotent, destructive"
+              },
+              "response": []
+            }
+          ]
         }
       ]
     },
@@ -5299,6 +5679,178 @@
                   ]
                 },
                 "description": "A dispute's subject, reason, state and resolution. A dispute that does not involve this creator reads as not found. Reads only.\n\nOperation `creator.disputes.get` · audience: creator · scope: reputation:read · flags: idempotent"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Drafts",
+          "item": [
+            {
+              "name": "The creator's drafts and what the business answered",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/creator/drafts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "creator",
+                    "drafts"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "25",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "campaignId",
+                      "value": "00000000-0000-4000-8000-000000000000",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                },
+                "description": "Drafts sent for approval before posting, newest first, with every version, the reviewer's notes and the brief checks. Filter by campaign. Reads only.\n\nOperation `creator.drafts.list` · audience: creator · scope: content:read · flags: idempotent"
+              },
+              "response": []
+            },
+            {
+              "name": "Send a draft for approval before posting",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/creator/drafts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "creator",
+                    "drafts"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "For a clipping campaign that approves content first (its config `approval.content` is `first_post` or `every_post`; 422 otherwise). The business approves it, asks for changes or rejects it; a campaign with a review deadline approves it by itself when the business does not answer in time. Once `status` is `approved`, post the clip and call creator.publications.submit with `draftId`.\n\nOperation `creator.drafts.submit` · audience: creator · scope: content:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"https://example.com/url\",\n  \"caption\": \"Example caption\",\n  \"hashtags\": [\n    \"Example hashtags\"\n  ],\n  \"note\": \"Example note\",\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"platform\": \"tiktok\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "One draft with every version and answer",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/creator/drafts/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "creator",
+                    "drafts",
+                    ":id"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "The draft, its rounds and its brief checks. Reads only.\n\nOperation `creator.drafts.get` · audience: creator · scope: content:read · flags: idempotent"
+              },
+              "response": []
+            },
+            {
+              "name": "Answer a change request with a new version",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/creator/drafts/:id/revise",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "creator",
+                    "drafts",
+                    ":id",
+                    "revise"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "Only for a draft whose `status` is `changes_requested` (409 otherwise): stores the new version next to the earlier ones and puts the draft back in the review queue.\n\nOperation `creator.drafts.revise` · audience: creator · scope: content:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"https://example.com/url\",\n  \"caption\": \"Example caption\",\n  \"hashtags\": [\n    \"Example hashtags\"\n  ],\n  \"note\": \"Example note\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
               },
               "response": []
             }
@@ -6921,7 +7473,7 @@
                 "description": "Registers a clip the creator has already published, so its views start earning. The creator must be an active participant of the campaign, the link must be on one of the campaign's platforms and belong to the chosen account, and a link can be submitted only once by anyone (409 otherwise). Verification against the platform starts right after; the business may review it. Use dry_run=true to check the link without submitting. Costs nothing.\n\nOperation `creator.publications.submit` · audience: creator · scope: content:write · flags: mutates · supports dry_run=true",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"socialAccountId\": \"00000000-0000-4000-8000-000000000000\",\n  \"url\": \"https://example.com/url\",\n  \"description\": \"Example description\",\n  \"evidenceUrl\": \"https://example.com/evidenceUrl\"\n}",
+                  "raw": "{\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"socialAccountId\": \"00000000-0000-4000-8000-000000000000\",\n  \"url\": \"https://example.com/url\",\n  \"description\": \"Example description\",\n  \"evidenceUrl\": \"https://example.com/evidenceUrl\",\n  \"draftId\": \"00000000-0000-4000-8000-000000000000\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -7798,6 +8350,52 @@
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"type\": \"w9\",\n  \"name\": \"Example name\",\n  \"address\": \"Example address\",\n  \"tin\": \"Example tin\",\n  \"country\": \"US\",\n  \"entityType\": \"Example entityType\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Uploads",
+          "item": [
+            {
+              "name": "Get an address to upload a file to",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/creator/uploads",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "creator",
+                    "uploads"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "For a draft video or an application sample: call this, send the file with `PUT uploadUrl` and exactly the returned `headers` within the hour, then use the returned `url` in creator.drafts.submit or as the answer to a file question. Answers `unsupported` on a server without file storage; use an unlisted link then.\n\nOperation `creator.uploads.create` · audience: creator · scope: content:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileName\": \"Example fileName\",\n  \"contentType\": \"video/mp4\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
