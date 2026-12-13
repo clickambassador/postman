@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "5c1f6d0e-3b7a-4c5e-9d57-c11ca0ba55ad",
     "name": "Click Ambassador API",
-    "description": "Every operation of the Click Ambassador API (206), by audience and area. Generated from API document version 1.0.0.\n\nSet `businessApiKey` (an organization token, `ca_org_...`) and/or `creatorApiKey` (a personal creator token, `ca_cre_...`) in the environment. Every request that changes something gets an `Idempotency-Key` header automatically. Money is integer cents.\n\nhttps://clickambassador.com/developers",
+    "description": "Every operation of the Click Ambassador API (208), by audience and area. Generated from API document version 1.0.0.\n\nSet `businessApiKey` (an organization token, `ca_org_...`) and/or `creatorApiKey` (a personal creator token, `ca_cre_...`) in the environment. Every request that changes something gets an `Idempotency-Key` header automatically. Money is integer cents.\n\nhttps://clickambassador.com/developers",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -1612,7 +1612,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Report a customer event (lead, signup, purchase, renewal, refund). Name the creator once per customer with creatorCode or clickId; later events need only externalCustomerId. The bearer is an organization token or key, or the campaign's conversion secret (cas_...), which is how a program on another platform reports. The answer is { data: { attributed } }; false means no creator referred the customer. An attributed event creates the creator's commission, charged to the campaign; repeating an eventId changes nothing.\n\nOperation `conversions.report` · audience: business · scope: conversions:write · flags: mutates, idempotent",
+                "description": "Report a customer event (lead, signup, purchase, renewal, refund). Name the creator once per customer with creatorCode or clickId; later events need only externalCustomerId. The bearer is an organization token or key, or the campaign's conversion secret (cas_...), which is how a program on another platform reports. The answer is { data: { attributed } }; false means no creator referred the customer. An attributed event creates the creator's commission, charged to the campaign; repeating an eventId changes nothing. With a token or key the commission counts against its daily cap, and passing it undoes the call.\n\nOperation `conversions.report` · audience: business · scope: conversions:write, money:write · flags: mutates, idempotent, moneyMovement",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"externalCustomerId\": \"Example externalCustomerId\",\n  \"clickId\": \"Example clickId\",\n  \"creatorCode\": \"Example creatorCode\",\n  \"couponCode\": \"Example couponCode\",\n  \"kind\": \"lead\",\n  \"amountCents\": 10000,\n  \"currency\": \"USD\",\n  \"eventId\": \"Example eventId\",\n  \"orderId\": \"Example orderId\",\n  \"occurredAt\": \"2027-01-01T00:00:00.000Z\"\n}",
@@ -3683,7 +3683,7 @@
                     }
                   ]
                 },
-                "description": "Replaces the campaign's money terms for one participant. Clipping: any of cpmCents, tiers, maxPayoutPerPublicationCents, maxPayoutPerCreatorCents, publicationBonusCents. Ambassador: `model`, a full commission model. Send `terms: null` to return the creator to the campaign's terms. Applies to what is earned from now on, charged to the campaign budget at the new rate.\n\nOperation `participations.terms.set` · audience: business · scope: participations:write · flags: mutates, idempotent",
+                "description": "Replaces the campaign's money terms for one participant. Clipping: any of cpmCents, tiers, maxPayoutPerPublicationCents, maxPayoutPerCreatorCents, publicationBonusCents. Ambassador: `model`, a full commission model. Send `terms: null` to return the creator to the campaign's terms. Applies to what is earned from now on, charged to the campaign budget at the new rate.\n\nOperation `participations.terms.set` · audience: business · scope: participations:write, money:write · flags: mutates, idempotent, moneyMovement",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"terms\": {\n    \"cpmCents\": 10000,\n    \"tiers\": [\n      {\n        \"fromViews\": 1,\n        \"cpmCents\": 10000\n      }\n    ],\n    \"maxPayoutPerPublicationCents\": 10000,\n    \"maxPayoutPerCreatorCents\": 10000,\n    \"publicationBonusCents\": 10000\n  }\n}",
@@ -3892,7 +3892,7 @@
                     }
                   ]
                 },
-                "description": "Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read.\n\nOperation `publications.review` · audience: business · scope: publications:write · flags: mutates",
+                "description": "Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read. What an approval credits at once counts against the token's daily cap; passing it undoes the call.\n\nOperation `publications.review` · audience: business · scope: publications:write, money:write · flags: mutates, moneyMovement",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"decision\": \"approve\",\n  \"note\": \"Example note\"\n}",
@@ -3972,7 +3972,7 @@
                     }
                   ]
                 },
-                "description": "For a clip whose platform cannot be synced: stores the view count a reviewer read off the post as a manual snapshot and settles the clip, so views above what was already paid earn from the campaign budget at the campaign's rate. Returns what was credited now and the clip's total.\n\nOperation `publications.metrics.record` · audience: business · scope: publications:write · flags: mutates",
+                "description": "For a clip whose platform cannot be synced: stores the view count a reviewer read off the post as a manual snapshot and settles the clip, so views above what was already paid earn from the campaign budget at the campaign's rate. Returns what was credited now and the clip's total. What is credited counts against the token's daily cap; passing it undoes the call.\n\nOperation `publications.metrics.record` · audience: business · scope: publications:write, money:write · flags: mutates, moneyMovement",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"views\": 1\n}",
@@ -4320,7 +4320,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Adds a rule that runs from now on. `auto_approve` accepts applicants as they apply, with the creating member's permissions. `view_milestone` pays `bonusCents` from the campaign budget each time a verified publication reaches `views`, once per publication: that is a standing commitment of money. The other triggers only notify. View-based triggers are for clipping campaigns.\n\nOperation `rules.create` · audience: business · scope: campaigns:write · flags: mutates",
+                "description": "Adds a rule that runs from now on. `auto_approve` accepts applicants as they apply, with the creating member's permissions. `view_milestone` pays `bonusCents` from the campaign budget each time a verified publication reaches `views`, once per publication: that is a standing commitment of money, so creating or changing such a rule needs the scope `money:write` and `bonusCents` within the token's daily cap. The other triggers only notify. View-based triggers are for clipping campaigns.\n\nOperation `rules.create` · audience: business · scope: campaigns:write · flags: mutates",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"trigger\": \"budget_threshold\",\n  \"config\": {\n    \"thresholds\": [\n      1\n    ],\n    \"minFollowers\": 1,\n    \"requireVerifiedAccount\": true,\n    \"views\": 1,\n    \"bonusCents\": 10000,\n    \"dropPct\": 1,\n    \"windowDays\": 1\n  },\n  \"enabled\": true\n}",
@@ -6550,7 +6550,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Creates or replaces the payout method: where the creator's money goes from now on, so use it only on the creator's explicit instruction. `details` carries what the method needs (see payout_methods.list); Stripe methods take none and need the account from payout_account.onboarding.start. Currency, minimum and schedule keep their value when left out. A method the platform cannot pay right now is refused.\n\nOperation `payout_profile.update` · audience: creator · scope: payouts:write · flags: mutates, idempotent",
+                "description": "Creates or replaces the payout method: where the creator's money goes from now on, so use it only on the creator's explicit instruction. `details` carries what the method needs (see payout_methods.list); Stripe methods take none and need the account from payout_account.onboarding.start. Currency, minimum and schedule keep their value when left out. A method the platform cannot pay right now is refused.\n\nOperation `payout_profile.update` · audience: creator · scope: payouts:write, money:write · flags: mutates, idempotent, moneyMovement",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"method\": \"paypal\",\n  \"details\": {},\n  \"payoutCurrency\": \"USD\",\n  \"minThresholdCents\": 10000,\n  \"schedule\": \"on_request\"\n}",
@@ -7905,6 +7905,78 @@
                 "description": "The machine index of this API: each operation's id, audience, scope, HTTP method and path, summary and flags. Needs no credentials. The full request and response schemas are in /api/v1/openapi.json.\n\nOperation `operations.list` · audience: any · scope: any valid token · flags: idempotent",
                 "auth": {
                   "type": "noauth"
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Organizations",
+          "item": [
+            {
+              "name": "The organizations an account token can act in",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/organizations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Account tokens only. Every organization the token's user belongs to, with their role there. Send an organization's `id` as the header `X-Organization-Id` to call business operations inside it.\n\nOperation `organizations.list` · audience: any · scope: any valid token · flags: idempotent"
+              },
+              "response": []
+            },
+            {
+              "name": "Create an organization with its first brand",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/organizations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Account tokens only. Creates a company with the token's user as owner and its first brand, as the dashboard's onboarding does. Then send the new `id` as `X-Organization-Id` to set it up: organization.update, organization.page.update, brands, campaigns. Free. Send an Idempotency-Key so a retry does not create a second one.\n\nOperation `organizations.create` · audience: any · scope: organizations:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Example name\",\n  \"website\": \"https://example.com/website\",\n  \"industry\": \"Example industry\",\n  \"description\": \"Example description\",\n  \"logoUrl\": \"https://example.com/logoUrl\",\n  \"country\": \"US\",\n  \"contactEmail\": \"name@example.com\",\n  \"brandName\": \"Example brandName\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "response": []
