@@ -5,7 +5,7 @@
 @campaignId = REPLACE_ME
 @publicationId = REPLACE_ME
 
-### 1. publications.list: List the publications submitted to a clipping campaign
+### 1. publications.list: List the clips creators posted: one campaign's, or the organization's whole library
 GET {{baseUrl}}/api/v1/publications?campaignId={{campaignId}}&status=submitted
 Accept: application/json
 Authorization: Bearer {{businessApiKey}}

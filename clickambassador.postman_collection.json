@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "5c1f6d0e-3b7a-4c5e-9d57-c11ca0ba55ad",
     "name": "Click Ambassador API",
-    "description": "Every operation of the Click Ambassador API (222), by audience and area. Generated from API document version 1.0.0.\n\nSet `businessApiKey` (an organization token, `ca_org_...`) and/or `creatorApiKey` (a personal creator token, `ca_cre_...`) in the environment. Every request that changes something gets an `Idempotency-Key` header automatically. Money is integer cents.\n\nhttps://clickambassador.com/developers",
+    "description": "Every operation of the Click Ambassador API (234), by audience and area. Generated from API document version 1.0.0.\n\nSet `businessApiKey` (an organization token, `ca_org_...`) and/or `creatorApiKey` (a personal creator token, `ca_cre_...`) in the environment. Every request that changes something gets an `Idempotency-Key` header automatically. Money is integer cents.\n\nhttps://clickambassador.com/developers",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -567,7 +567,7 @@
                 "description": "Creates a draft clipping or ambassador campaign. Nothing is visible to creators and no money moves until the draft is funded and published with campaigns.publish. Fill the rest of the draft with campaigns.update. A draft may be incomplete, but a value that could never publish (a rate of zero, an unknown commission model) is refused here. Use dry_run to check the input without creating anything.\n\nOperation `campaigns.create` · audience: business · scope: campaigns:write · flags: mutates · supports dry_run=true",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {\n    \"countries\": [],\n    \"platforms\": [],\n    \"minFollowers\": 1,\n    \"categories\": [],\n    \"requireVerifiedAccount\": false,\n    \"requireApproval\": false,\n    \"autoApprove\": false\n  },\n  \"config\": {\n    \"approval\": {\n      \"content\": \"off\",\n      \"maxRevisions\": 2\n    },\n    \"funding\": {\n      \"mode\": \"escrow\"\n    },\n    \"maxSpendPerDayCents\": 10000,\n    \"cpmCents\": 10000,\n    \"tiers\": [\n      {\n        \"fromViews\": 1,\n        \"cpmCents\": 10000\n      }\n    ],\n    \"cpmCentsByPlatform\": {},\n    \"viewWindowDays\": 1,\n    \"minQualifyingViews\": 0,\n    \"maxPayoutPerPublicationCents\": 10000,\n    \"maxPayoutPerCreatorCents\": 10000,\n    \"publicationBonusCents\": 0,\n    \"milestones\": [],\n    \"holdDays\": 7\n  },\n  \"brief\": {\n    \"objective\": \"Example objective\",\n    \"messaging\": \"Example messaging\",\n    \"requiredMentions\": [],\n    \"hashtags\": [],\n    \"prohibitedClaims\": [],\n    \"angles\": [],\n    \"lengthGuidance\": \"Example lengthGuidance\",\n    \"editingRequirements\": \"Example editingRequirements\",\n    \"platformNotes\": {},\n    \"disclosure\": \"Example disclosure\",\n    \"publicationInstructions\": \"Example publicationInstructions\",\n    \"exampleUrls\": []\n  },\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000,\n  \"type\": \"clipping\",\n  \"useDefaults\": false\n}",
+                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {\n    \"countries\": [],\n    \"platforms\": [],\n    \"minFollowers\": 1,\n    \"categories\": [],\n    \"requireVerifiedAccount\": false,\n    \"requireApproval\": false,\n    \"autoApprove\": false\n  },\n  \"config\": {\n    \"approval\": {\n      \"content\": \"off\",\n      \"maxRevisions\": 2\n    },\n    \"funding\": {\n      \"mode\": \"escrow\"\n    },\n    \"maxSpendPerDayCents\": 10000,\n    \"maxSpendPerWeekCents\": 10000,\n    \"cpmCents\": 10000,\n    \"tiers\": [\n      {\n        \"fromViews\": 1,\n        \"cpmCents\": 10000\n      }\n    ],\n    \"cpmCentsByPlatform\": {},\n    \"cpmCentsByCountry\": {},\n    \"budgetShareByPlatform\": {},\n    \"referralCampaignId\": \"00000000-0000-4000-8000-000000000000\",\n    \"keepUpDays\": 1,\n    \"viewWindowDays\": 1,\n    \"minQualifyingViews\": 0,\n    \"maxPayoutPerPublicationCents\": 10000,\n    \"maxPayoutPerCreatorCents\": 10000,\n    \"publicationBonusCents\": 0,\n    \"milestones\": [],\n    \"holdDays\": 7\n  },\n  \"brief\": {\n    \"objective\": \"Example objective\",\n    \"messaging\": \"Example messaging\",\n    \"requiredMentions\": [],\n    \"hashtags\": [],\n    \"prohibitedClaims\": [],\n    \"angles\": [],\n    \"lengthGuidance\": \"Example lengthGuidance\",\n    \"minSeconds\": 1,\n    \"maxSeconds\": 1,\n    \"aspectRatio\": \"9:16\",\n    \"editingRequirements\": \"Example editingRequirements\",\n    \"platformNotes\": {},\n    \"disclosure\": \"Example disclosure\",\n    \"publicationInstructions\": \"Example publicationInstructions\",\n    \"exampleUrls\": []\n  },\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000,\n  \"type\": \"clipping\",\n  \"useDefaults\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -646,7 +646,7 @@
                 "description": "Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). A connected program's credentials cannot be written here.\n\nOperation `campaigns.update` · audience: business · scope: campaigns:write · flags: mutates, idempotent",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {\n    \"countries\": [],\n    \"platforms\": [],\n    \"minFollowers\": 1,\n    \"categories\": [],\n    \"requireVerifiedAccount\": false,\n    \"requireApproval\": false,\n    \"autoApprove\": false\n  },\n  \"config\": {\n    \"approval\": {\n      \"content\": \"off\",\n      \"maxRevisions\": 2\n    },\n    \"funding\": {\n      \"mode\": \"escrow\"\n    },\n    \"maxSpendPerDayCents\": 10000,\n    \"cpmCents\": 10000,\n    \"tiers\": [\n      {\n        \"fromViews\": 1,\n        \"cpmCents\": 10000\n      }\n    ],\n    \"cpmCentsByPlatform\": {},\n    \"viewWindowDays\": 1,\n    \"minQualifyingViews\": 0,\n    \"maxPayoutPerPublicationCents\": 10000,\n    \"maxPayoutPerCreatorCents\": 10000,\n    \"publicationBonusCents\": 0,\n    \"milestones\": [],\n    \"holdDays\": 7\n  },\n  \"brief\": {\n    \"objective\": \"Example objective\",\n    \"messaging\": \"Example messaging\",\n    \"requiredMentions\": [],\n    \"hashtags\": [],\n    \"prohibitedClaims\": [],\n    \"angles\": [],\n    \"lengthGuidance\": \"Example lengthGuidance\",\n    \"editingRequirements\": \"Example editingRequirements\",\n    \"platformNotes\": {},\n    \"disclosure\": \"Example disclosure\",\n    \"publicationInstructions\": \"Example publicationInstructions\",\n    \"exampleUrls\": []\n  },\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000\n}",
+                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {\n    \"countries\": [],\n    \"platforms\": [],\n    \"minFollowers\": 1,\n    \"categories\": [],\n    \"requireVerifiedAccount\": false,\n    \"requireApproval\": false,\n    \"autoApprove\": false\n  },\n  \"config\": {\n    \"approval\": {\n      \"content\": \"off\",\n      \"maxRevisions\": 2\n    },\n    \"funding\": {\n      \"mode\": \"escrow\"\n    },\n    \"maxSpendPerDayCents\": 10000,\n    \"maxSpendPerWeekCents\": 10000,\n    \"cpmCents\": 10000,\n    \"tiers\": [\n      {\n        \"fromViews\": 1,\n        \"cpmCents\": 10000\n      }\n    ],\n    \"cpmCentsByPlatform\": {},\n    \"cpmCentsByCountry\": {},\n    \"budgetShareByPlatform\": {},\n    \"referralCampaignId\": \"00000000-0000-4000-8000-000000000000\",\n    \"keepUpDays\": 1,\n    \"viewWindowDays\": 1,\n    \"minQualifyingViews\": 0,\n    \"maxPayoutPerPublicationCents\": 10000,\n    \"maxPayoutPerCreatorCents\": 10000,\n    \"publicationBonusCents\": 0,\n    \"milestones\": [],\n    \"holdDays\": 7\n  },\n  \"brief\": {\n    \"objective\": \"Example objective\",\n    \"messaging\": \"Example messaging\",\n    \"requiredMentions\": [],\n    \"hashtags\": [],\n    \"prohibitedClaims\": [],\n    \"angles\": [],\n    \"lengthGuidance\": \"Example lengthGuidance\",\n    \"minSeconds\": 1,\n    \"maxSeconds\": 1,\n    \"aspectRatio\": \"9:16\",\n    \"editingRequirements\": \"Example editingRequirements\",\n    \"platformNotes\": {},\n    \"disclosure\": \"Example disclosure\",\n    \"publicationInstructions\": \"Example publicationInstructions\",\n    \"exampleUrls\": []\n  },\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1629,7 +1629,7 @@
                   ],
                   "variable": []
                 },
-                "description": "Clicks, conversions, revenue and commission for one ambassador campaign: campaign totals plus one row per ambassador with their referral link and code. A null count means the program's platform does not report it. Reads only.\n\nOperation `conversions.list` · audience: business · scope: conversions:read · flags: idempotent"
+                "description": "Clicks, conversions, revenue and commission for one ambassador campaign: campaign totals (with what a sign-up and a paying customer cost in commission) plus one row per ambassador with their referral link and code. A null count means the program's platform does not report it. Reads only.\n\nOperation `conversions.list` · audience: business · scope: conversions:read · flags: idempotent"
               },
               "response": []
             },
@@ -2038,6 +2038,18 @@
                     {
                       "key": "country",
                       "value": "US",
+                      "disabled": true
+                    },
+                    {
+                      "key": "audienceCountry",
+                      "value": "Ex",
+                      "description": "Creators who say part of their audience is in this country (self-reported)",
+                      "disabled": true
+                    },
+                    {
+                      "key": "minAudiencePercent",
+                      "value": "1",
+                      "description": "With audienceCountry: at least this percent there; 1 when absent",
                       "disabled": true
                     },
                     {
@@ -2624,6 +2636,47 @@
                 }
               },
               "response": []
+            },
+            {
+              "name": "Give several drafts the same answer",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/drafts/bulk-review",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "drafts",
+                    "bulk-review"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Approves, sends back or rejects up to 100 pending drafts of the organization in one call, with one note for all (required unless approving). Each draft is answered by itself: `results` says which went through and why another did not (already answered, the revision limit); an id that is not one of the organization's drafts fails the whole call with 404. Approving pays a campaign's sample fee where one is set.\n\nOperation `drafts.bulk_review` · audience: business · scope: publications:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"note\": \"Example note\",\n  \"comments\": [\n    {\n      \"atSeconds\": 1,\n      \"text\": \"Example text\"\n    }\n  ],\n  \"draftIds\": [\n    \"00000000-0000-4000-8000-000000000000\"\n  ],\n  \"decision\": \"approve\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
             }
           ]
         },
@@ -2743,10 +2796,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.\n\nOperation `invitations.create` · audience: business · scope: invitations:write · flags: mutates",
+                "description": "Also in bulk: a list of email addresses, one of the organization's creator lists, or the creators of another of its campaigns (`target.kind` emails, list, campaign). With `followUpDays` an unanswered invitation is sent again by itself. Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.\n\nOperation `invitations.create` · audience: business · scope: invitations:write · flags: mutates",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"target\": {\n    \"kind\": \"creators\",\n    \"creatorIds\": [\n      \"00000000-0000-4000-8000-000000000000\"\n    ]\n  },\n  \"message\": \"Example message\",\n  \"expiresAt\": \"2027-01-01T00:00:00.000Z\"\n}",
+                  "raw": "{\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"target\": {\n    \"kind\": \"creators\",\n    \"creatorIds\": [\n      \"00000000-0000-4000-8000-000000000000\"\n    ]\n  },\n  \"message\": \"Example message\",\n  \"followUpDays\": [\n    1\n  ],\n  \"expiresAt\": \"2027-01-01T00:00:00.000Z\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2833,6 +2886,38 @@
                     }
                   }
                 }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Invoices",
+          "item": [
+            {
+              "name": "The organization's invoices and its credit",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/invoices",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "invoices"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "For campaigns on invoiced funding (`config.funding.mode` postpaid): `credit` is the limit Click Ambassador gave the organization, what its invoiced campaigns use of it and what is free for a new budget; `overdue` true blocks publishing and budget raises. `invoices` are the monthly bills, newest first, each with its spend per campaign (`lines`), due date and, when it can be paid online, `payUrl`. An invoice past its due date pauses the running invoiced campaigns. Reads only.\n\nOperation `invoices.list` · audience: business · scope: finance:read · flags: idempotent"
               },
               "response": []
             }
@@ -4086,7 +4171,7 @@
           "name": "Publications",
           "item": [
             {
-              "name": "List the publications submitted to a clipping campaign",
+              "name": "List the clips creators posted: one campaign's, or the organization's whole library",
               "request": {
                 "method": "GET",
                 "header": [
@@ -4119,17 +4204,34 @@
                     {
                       "key": "campaignId",
                       "value": "00000000-0000-4000-8000-000000000000",
-                      "disabled": false
+                      "description": "One campaign; the whole organization when absent",
+                      "disabled": true
                     },
                     {
                       "key": "status",
                       "value": "submitted",
                       "disabled": true
+                    },
+                    {
+                      "key": "platform",
+                      "value": "tiktok",
+                      "disabled": true
+                    },
+                    {
+                      "key": "minViews",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort",
+                      "value": "newest",
+                      "description": "Library only; newest when absent",
+                      "disabled": true
                     }
                   ],
                   "variable": []
                 },
-                "description": "Every clip creators submitted to one clipping campaign, with its views, what it has earned and who posted it. Filter by status: `submitted` and `pending_verification` are waiting for review. Reads only.\n\nOperation `publications.list` · audience: business · scope: publications:read · flags: idempotent"
+                "description": "With `campaignId`: every clip submitted to that clipping campaign, oldest first, with its views, what it has earned and who posted it. Without it: the organization's clip library across all campaigns, newest first, or most viewed first with `sort=views`. Filter by status (`submitted` and `pending_verification` are waiting for review), platform and `minViews`. Reads only.\n\nOperation `publications.list` · audience: business · scope: publications:read · flags: idempotent"
               },
               "response": []
             },
@@ -4690,6 +4792,251 @@
           ]
         },
         {
+          "name": "Sandbox",
+          "item": [
+            {
+              "name": "The sandbox organization's test creators",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sandbox/creators",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sandbox",
+                    "creators"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Test creators with their account on each platform. Empty outside a sandbox organization. Reads only.\n\nOperation `sandbox.creators.list` · audience: business · scope: campaigns:read · flags: idempotent"
+              },
+              "response": []
+            },
+            {
+              "name": "Make a test creator",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sandbox/creators",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sandbox",
+                    "creators"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Sandbox organizations only (organizations.create with `sandbox: true`); 403 elsewhere. A creator that exists only in this sandbox: no login, hidden from every directory and search, never paid. It has a verified account on each platform asked for (all five when `accounts` is absent), so eligibility rules about platforms, followers and country can be tried from both sides. 50 at most.\n\nOperation `sandbox.creators.create` · audience: business · scope: campaigns:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"displayName\": \"Example displayName\",\n  \"country\": \"US\",\n  \"accounts\": [\n    {\n      \"platform\": \"tiktok\",\n      \"followers\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "A test creator joins a campaign",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sandbox/join",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sandbox",
+                    "join"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Sandbox organizations only (organizations.create with `sandbox: true`); 403 elsewhere. What creator.campaigns.join does for a real creator: joins an open campaign, applies to one that takes applications (answer it with participations.approve), or accepts the invitation you sent it (invitations.create with its id) on an invite-only one. Eligibility is enforced. In an ambassador campaign the participation carries the creator's `referralCode` and `referralUrl`: report customers for it with conversions.report.\n\nOperation `sandbox.join` · audience: business · scope: campaigns:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"creatorId\": \"00000000-0000-4000-8000-000000000000\",\n  \"applicationNote\": \"Example applicationNote\",\n  \"answers\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "A test creator sends a draft for approval",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sandbox/drafts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sandbox",
+                    "drafts"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Sandbox organizations only (organizations.create with `sandbox: true`); 403 elsewhere. What creator.drafts.submit does for a real creator, in a campaign whose `approval.content` is first_post or every_post. The draft is checked against the brief and waits in drafts.list for drafts.approve, drafts.request_changes or drafts.reject.\n\nOperation `sandbox.drafts.submit` · audience: business · scope: campaigns:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"creatorId\": \"00000000-0000-4000-8000-000000000000\",\n  \"platform\": \"tiktok\",\n  \"url\": \"https://example.com/url\",\n  \"caption\": \"Example caption\",\n  \"hashtags\": [\n    \"Example hashtags\"\n  ],\n  \"note\": \"Example note\",\n  \"durationSeconds\": 1,\n  \"width\": 1,\n  \"height\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "A test creator posts a clip with a number of views",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sandbox/publications",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sandbox",
+                    "publications"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Sandbox organizations only (organizations.create with `sandbox: true`); 403 elsewhere. What creator.publications.submit does for a real creator, with a made-up address on the platform, followed by a view count as the platform would report it: the clip is verified and its earnings are computed from the campaign's terms (rates, thresholds, caps, limits, budget), in test money. Where the campaign asks for an approved draft, pass its `draftId`. Change the views later with sandbox.publications.set_views.\n\nOperation `sandbox.publications.submit` · audience: business · scope: campaigns:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"creatorId\": \"00000000-0000-4000-8000-000000000000\",\n  \"platform\": \"tiktok\",\n  \"views\": 1,\n  \"draftId\": \"00000000-0000-4000-8000-000000000000\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Set what the platform reports for a sandbox clip",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sandbox/publications/:id/views",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sandbox",
+                    "publications",
+                    ":id",
+                    "views"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "Sandbox organizations only (organizations.create with `sandbox: true`); 403 elsewhere. The clip's total views as of now, settled as a real metrics sync is: more views earn more, within the campaign's terms. `removed: true` takes the post down, which withdraws its earnings when the campaign's `keepUpDays` has not passed.\n\nOperation `sandbox.publications.set_views` · audience: business · scope: campaigns:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"views\": 1,\n  \"removed\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
           "name": "Saved searches",
           "item": [
             {
@@ -4911,6 +5258,52 @@
               "response": []
             },
             {
+              "name": "Change, pause or resume a webhook address",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/webhooks/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "webhooks",
+                    ":id"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "Another https address, other event types (an empty list means all), or `enabled`: false pauses the address, true resumes it and starts its failure count again. An address is paused by itself after 25 failed attempts in a row (`disabledAt`, `disabledReason`); events that happened while it was paused are not sent later.\n\nOperation `webhooks.update` · audience: business · scope: organization:write · flags: mutates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"https://example.com/url\",\n  \"events\": [\n    \"campaign.created\"\n  ],\n  \"enabled\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
               "name": "Stop sending events to an address",
               "request": {
                 "method": "DELETE",
@@ -4940,6 +5333,115 @@
                   ]
                 },
                 "description": "Removes the address; events already queued for it are dropped. 404 when it is not the organization's.\n\nOperation `webhooks.delete` · audience: business · scope: organization:write · flags: mutates, idempotent, destructive"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a webhook address's signing secret",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/webhooks/:id/rotate-secret",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "webhooks",
+                    ":id",
+                    "rotate-secret"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "The answer carries the new secret, once. The old one stops verifying immediately, so update the receiver straight away.\n\nOperation `webhooks.rotate_secret` · audience: business · scope: organization:write · flags: mutates"
+              },
+              "response": []
+            },
+            {
+              "name": "Send a test event to a webhook address",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/webhooks/:id/test",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "webhooks",
+                    ":id",
+                    "test"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "Posts `{id, type: \"webhook.test\", data}` to the address now, signed like every delivery, and answers with what came back: `ok` (a 2xx status), `status`, or `error` when the address did not answer. Works on a paused address too; it is not counted as a delivery or a failure.\n\nOperation `webhooks.test` · audience: business · scope: organization:write · flags: mutates"
+              },
+              "response": []
+            },
+            {
+              "name": "What was sent to a webhook address and what came back",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/webhooks/:id/deliveries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "webhooks",
+                    ":id",
+                    "deliveries"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "1",
+                      "description": "50 when absent",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "The last deliveries to the address, newest first: the event, how many attempts it took, the last HTTP status or error, and when it was delivered (null: not yet, it is being retried or was given up). Kept 30 days. Reads only.\n\nOperation `webhooks.deliveries.list` · audience: business · scope: organization:read · flags: idempotent"
               },
               "response": []
             }
@@ -5762,7 +6264,7 @@
                 "description": "For a clipping campaign that approves content first (its config `approval.content` is `first_post` or `every_post`; 422 otherwise). The business approves it, asks for changes or rejects it; a campaign with a review deadline approves it by itself when the business does not answer in time. Once `status` is `approved`, post the clip and call creator.publications.submit with `draftId`.\n\nOperation `creator.drafts.submit` · audience: creator · scope: content:write · flags: mutates",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"url\": \"https://example.com/url\",\n  \"caption\": \"Example caption\",\n  \"hashtags\": [\n    \"Example hashtags\"\n  ],\n  \"note\": \"Example note\",\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"platform\": \"tiktok\"\n}",
+                  "raw": "{\n  \"url\": \"https://example.com/url\",\n  \"caption\": \"Example caption\",\n  \"hashtags\": [\n    \"Example hashtags\"\n  ],\n  \"note\": \"Example note\",\n  \"durationSeconds\": 1,\n  \"width\": 1,\n  \"height\": 1,\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"platform\": \"tiktok\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5844,7 +6346,7 @@
                 "description": "Only for a draft whose `status` is `changes_requested` (409 otherwise): stores the new version next to the earlier ones and puts the draft back in the review queue.\n\nOperation `creator.drafts.revise` · audience: creator · scope: content:write · flags: mutates",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"url\": \"https://example.com/url\",\n  \"caption\": \"Example caption\",\n  \"hashtags\": [\n    \"Example hashtags\"\n  ],\n  \"note\": \"Example note\"\n}",
+                  "raw": "{\n  \"url\": \"https://example.com/url\",\n  \"caption\": \"Example caption\",\n  \"hashtags\": [\n    \"Example hashtags\"\n  ],\n  \"note\": \"Example note\",\n  \"durationSeconds\": 1,\n  \"width\": 1,\n  \"height\": 1\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -7271,7 +7773,7 @@
                 "description": "Changes only the fields sent; the public page (when listed) shows them at once. Images are given as https URLs: files cannot be uploaded through the API. `listedPublicly: false` removes the creator from the public directory. A taken or reserved username answers 409 or 422.\n\nOperation `profile.update` · audience: creator · scope: profile:write · flags: mutates, idempotent",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"username\": \"Example username\",\n  \"displayName\": \"Example displayName\",\n  \"bio\": \"Example bio\",\n  \"avatarUrl\": \"https://example.com/avatarUrl\",\n  \"coverUrl\": \"https://example.com/coverUrl\",\n  \"headline\": \"Example headline\",\n  \"location\": \"Example location\",\n  \"audienceNotes\": \"Example audienceNotes\",\n  \"availability\": \"open\",\n  \"links\": [\n    {\n      \"label\": \"Example label\",\n      \"url\": \"https://example.com/url\"\n    }\n  ],\n  \"sections\": {\n    \"order\": [\n      \"about\"\n    ],\n    \"hidden\": [\n      \"about\"\n    ]\n  },\n  \"featuredAccountIds\": [\n    \"00000000-0000-4000-8000-000000000000\"\n  ],\n  \"country\": \"US\",\n  \"languages\": [\n    \"Example languages\"\n  ],\n  \"categories\": [\n    \"Example categories\"\n  ],\n  \"preferredPlatforms\": [\n    \"tiktok\"\n  ],\n  \"creatorTypes\": [\n    \"clipper\"\n  ],\n  \"listedPublicly\": true\n}",
+                  "raw": "{\n  \"username\": \"Example username\",\n  \"displayName\": \"Example displayName\",\n  \"bio\": \"Example bio\",\n  \"avatarUrl\": \"https://example.com/avatarUrl\",\n  \"coverUrl\": \"https://example.com/coverUrl\",\n  \"headline\": \"Example headline\",\n  \"location\": \"Example location\",\n  \"audienceNotes\": \"Example audienceNotes\",\n  \"audience\": {\n    \"countries\": {},\n    \"ageGroup\": \"13-17\",\n    \"femalePercent\": 1\n  },\n  \"availability\": \"open\",\n  \"links\": [\n    {\n      \"label\": \"Example label\",\n      \"url\": \"https://example.com/url\"\n    }\n  ],\n  \"sections\": {\n    \"order\": [\n      \"about\"\n    ],\n    \"hidden\": [\n      \"about\"\n    ]\n  },\n  \"featuredAccountIds\": [\n    \"00000000-0000-4000-8000-000000000000\"\n  ],\n  \"country\": \"US\",\n  \"languages\": [\n    \"Example languages\"\n  ],\n  \"categories\": [\n    \"Example categories\"\n  ],\n  \"preferredPlatforms\": [\n    \"tiktok\"\n  ],\n  \"creatorTypes\": [\n    \"clipper\"\n  ],\n  \"listedPublicly\": true\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -8569,7 +9071,7 @@
                 "description": "Account tokens only. Creates a company with the token's user as owner and its first brand, as the dashboard's onboarding does. Then send the new `id` as `X-Organization-Id` to set it up: organization.update, organization.page.update, brands, campaigns. Free. Send an Idempotency-Key so a retry does not create a second one.\n\nOperation `organizations.create` · audience: any · scope: organizations:write · flags: mutates",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"Example name\",\n  \"website\": \"https://example.com/website\",\n  \"industry\": \"Example industry\",\n  \"description\": \"Example description\",\n  \"logoUrl\": \"https://example.com/logoUrl\",\n  \"country\": \"US\",\n  \"contactEmail\": \"name@example.com\",\n  \"brandName\": \"Example brandName\"\n}",
+                  "raw": "{\n  \"name\": \"Example name\",\n  \"website\": \"https://example.com/website\",\n  \"industry\": \"Example industry\",\n  \"description\": \"Example description\",\n  \"logoUrl\": \"https://example.com/logoUrl\",\n  \"country\": \"US\",\n  \"contactEmail\": \"name@example.com\",\n  \"brandName\": \"Example brandName\",\n  \"sandbox\": true\n}",
                   "options": {
                     "raw": {
                       "language": "json"
