@@ -23,6 +23,7 @@ curl -sS --fail-with-body -X GET "$BASE/api/v1/publications/$PUBLICATION_ID" \
 echo
 
 # 3. publications.review: Approve, reject, flag or send back a publication
+if [ "${CONFIRM_MONEY:-}" != "yes" ]; then echo "Stopping before a step that moves money. Set CONFIRM_MONEY=yes to go on." >&2; exit 0; fi
 curl -sS --fail-with-body -X POST "$BASE/api/v1/publications/$PUBLICATION_ID/review" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY" \

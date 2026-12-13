@@ -38,6 +38,7 @@ echo
 
 # 4. conversions.report: Report a customer event for attribution
 # A purchase worth 49.00 by a customer who arrived with a creator's code. Repeating an eventId changes nothing.
+if [ "${CONFIRM_MONEY:-}" != "yes" ]; then echo "Stopping before a step that moves money. Set CONFIRM_MONEY=yes to go on." >&2; exit 0; fi
 curl -sS --fail-with-body -X POST "$BASE/api/v1/conversions" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY" \
