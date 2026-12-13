@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "5c1f6d0e-3b7a-4c5e-9d57-c11ca0ba55ad",
     "name": "Click Ambassador API",
-    "description": "Every operation of the Click Ambassador API (234), by audience and area. Generated from API document version 1.0.0.\n\nSet `businessApiKey` (an organization token, `ca_org_...`) and/or `creatorApiKey` (a personal creator token, `ca_cre_...`) in the environment. Every request that changes something gets an `Idempotency-Key` header automatically. Money is integer cents.\n\nhttps://clickambassador.com/developers",
+    "description": "Every operation of the Click Ambassador API (237), by audience and area. Generated from API document version 1.0.0.\n\nSet `businessApiKey` (an organization token, `ca_org_...`) and/or `creatorApiKey` (a personal creator token, `ca_cre_...`) in the environment. Every request that changes something gets an `Idempotency-Key` header automatically. Money is integer cents.\n\nhttps://clickambassador.com/developers",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -567,7 +567,7 @@
                 "description": "Creates a draft clipping or ambassador campaign. Nothing is visible to creators and no money moves until the draft is funded and published with campaigns.publish. Fill the rest of the draft with campaigns.update. A draft may be incomplete, but a value that could never publish (a rate of zero, an unknown commission model) is refused here. Use dry_run to check the input without creating anything.\n\nOperation `campaigns.create` · audience: business · scope: campaigns:write · flags: mutates · supports dry_run=true",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {\n    \"countries\": [],\n    \"platforms\": [],\n    \"minFollowers\": 1,\n    \"categories\": [],\n    \"requireVerifiedAccount\": false,\n    \"requireApproval\": false,\n    \"autoApprove\": false\n  },\n  \"config\": {\n    \"approval\": {\n      \"content\": \"off\",\n      \"maxRevisions\": 2\n    },\n    \"funding\": {\n      \"mode\": \"escrow\"\n    },\n    \"maxSpendPerDayCents\": 10000,\n    \"maxSpendPerWeekCents\": 10000,\n    \"cpmCents\": 10000,\n    \"tiers\": [\n      {\n        \"fromViews\": 1,\n        \"cpmCents\": 10000\n      }\n    ],\n    \"cpmCentsByPlatform\": {},\n    \"cpmCentsByCountry\": {},\n    \"budgetShareByPlatform\": {},\n    \"referralCampaignId\": \"00000000-0000-4000-8000-000000000000\",\n    \"keepUpDays\": 1,\n    \"viewWindowDays\": 1,\n    \"minQualifyingViews\": 0,\n    \"maxPayoutPerPublicationCents\": 10000,\n    \"maxPayoutPerCreatorCents\": 10000,\n    \"publicationBonusCents\": 0,\n    \"milestones\": [],\n    \"holdDays\": 7\n  },\n  \"brief\": {\n    \"objective\": \"Example objective\",\n    \"messaging\": \"Example messaging\",\n    \"requiredMentions\": [],\n    \"hashtags\": [],\n    \"prohibitedClaims\": [],\n    \"angles\": [],\n    \"lengthGuidance\": \"Example lengthGuidance\",\n    \"minSeconds\": 1,\n    \"maxSeconds\": 1,\n    \"aspectRatio\": \"9:16\",\n    \"editingRequirements\": \"Example editingRequirements\",\n    \"platformNotes\": {},\n    \"disclosure\": \"Example disclosure\",\n    \"publicationInstructions\": \"Example publicationInstructions\",\n    \"exampleUrls\": []\n  },\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000,\n  \"type\": \"clipping\",\n  \"useDefaults\": false\n}",
+                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {\n    \"countries\": [],\n    \"platforms\": [],\n    \"minFollowers\": 1,\n    \"categories\": [],\n    \"requireVerifiedAccount\": false,\n    \"requireApproval\": false,\n    \"autoApprove\": false\n  },\n  \"config\": {\n    \"approval\": {\n      \"content\": \"off\",\n      \"maxRevisions\": 2\n    },\n    \"funding\": {\n      \"mode\": \"escrow\"\n    },\n    \"maxSpendPerDayCents\": 10000,\n    \"maxSpendPerWeekCents\": 10000,\n    \"cpmCents\": 10000,\n    \"tiers\": [\n      {\n        \"fromViews\": 1,\n        \"cpmCents\": 10000\n      }\n    ],\n    \"cpmCentsByPlatform\": {},\n    \"cpmCentsByCountry\": {},\n    \"budgetShareByPlatform\": {},\n    \"referralCampaignId\": \"00000000-0000-4000-8000-000000000000\",\n    \"rights\": {\n      \"organicRepost\": false,\n      \"paidAds\": false,\n      \"durationDays\": 1\n    },\n    \"keepUpDays\": 1,\n    \"viewWindowDays\": 1,\n    \"minQualifyingViews\": 0,\n    \"maxPayoutPerPublicationCents\": 10000,\n    \"maxPayoutPerCreatorCents\": 10000,\n    \"publicationBonusCents\": 0,\n    \"milestones\": [],\n    \"holdDays\": 7\n  },\n  \"brief\": {\n    \"objective\": \"Example objective\",\n    \"messaging\": \"Example messaging\",\n    \"requiredMentions\": [],\n    \"hashtags\": [],\n    \"prohibitedClaims\": [],\n    \"angles\": [],\n    \"lengthGuidance\": \"Example lengthGuidance\",\n    \"minSeconds\": 1,\n    \"maxSeconds\": 1,\n    \"aspectRatio\": \"9:16\",\n    \"editingRequirements\": \"Example editingRequirements\",\n    \"platformNotes\": {},\n    \"disclosure\": \"Example disclosure\",\n    \"publicationInstructions\": \"Example publicationInstructions\",\n    \"exampleUrls\": []\n  },\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000,\n  \"type\": \"clipping\",\n  \"useDefaults\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -646,7 +646,7 @@
                 "description": "Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). A connected program's credentials cannot be written here.\n\nOperation `campaigns.update` · audience: business · scope: campaigns:write · flags: mutates, idempotent",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {\n    \"countries\": [],\n    \"platforms\": [],\n    \"minFollowers\": 1,\n    \"categories\": [],\n    \"requireVerifiedAccount\": false,\n    \"requireApproval\": false,\n    \"autoApprove\": false\n  },\n  \"config\": {\n    \"approval\": {\n      \"content\": \"off\",\n      \"maxRevisions\": 2\n    },\n    \"funding\": {\n      \"mode\": \"escrow\"\n    },\n    \"maxSpendPerDayCents\": 10000,\n    \"maxSpendPerWeekCents\": 10000,\n    \"cpmCents\": 10000,\n    \"tiers\": [\n      {\n        \"fromViews\": 1,\n        \"cpmCents\": 10000\n      }\n    ],\n    \"cpmCentsByPlatform\": {},\n    \"cpmCentsByCountry\": {},\n    \"budgetShareByPlatform\": {},\n    \"referralCampaignId\": \"00000000-0000-4000-8000-000000000000\",\n    \"keepUpDays\": 1,\n    \"viewWindowDays\": 1,\n    \"minQualifyingViews\": 0,\n    \"maxPayoutPerPublicationCents\": 10000,\n    \"maxPayoutPerCreatorCents\": 10000,\n    \"publicationBonusCents\": 0,\n    \"milestones\": [],\n    \"holdDays\": 7\n  },\n  \"brief\": {\n    \"objective\": \"Example objective\",\n    \"messaging\": \"Example messaging\",\n    \"requiredMentions\": [],\n    \"hashtags\": [],\n    \"prohibitedClaims\": [],\n    \"angles\": [],\n    \"lengthGuidance\": \"Example lengthGuidance\",\n    \"minSeconds\": 1,\n    \"maxSeconds\": 1,\n    \"aspectRatio\": \"9:16\",\n    \"editingRequirements\": \"Example editingRequirements\",\n    \"platformNotes\": {},\n    \"disclosure\": \"Example disclosure\",\n    \"publicationInstructions\": \"Example publicationInstructions\",\n    \"exampleUrls\": []\n  },\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000\n}",
+                  "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example description\",\n  \"brandId\": \"00000000-0000-4000-8000-000000000000\",\n  \"accessMode\": \"public\",\n  \"startsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"endsAt\": \"2027-01-01T00:00:00.000Z\",\n  \"platforms\": [\n    \"tiktok\"\n  ],\n  \"industry\": \"Example industry\",\n  \"eligibility\": {\n    \"countries\": [],\n    \"platforms\": [],\n    \"minFollowers\": 1,\n    \"categories\": [],\n    \"requireVerifiedAccount\": false,\n    \"requireApproval\": false,\n    \"autoApprove\": false\n  },\n  \"config\": {\n    \"approval\": {\n      \"content\": \"off\",\n      \"maxRevisions\": 2\n    },\n    \"funding\": {\n      \"mode\": \"escrow\"\n    },\n    \"maxSpendPerDayCents\": 10000,\n    \"maxSpendPerWeekCents\": 10000,\n    \"cpmCents\": 10000,\n    \"tiers\": [\n      {\n        \"fromViews\": 1,\n        \"cpmCents\": 10000\n      }\n    ],\n    \"cpmCentsByPlatform\": {},\n    \"cpmCentsByCountry\": {},\n    \"budgetShareByPlatform\": {},\n    \"referralCampaignId\": \"00000000-0000-4000-8000-000000000000\",\n    \"rights\": {\n      \"organicRepost\": false,\n      \"paidAds\": false,\n      \"durationDays\": 1\n    },\n    \"keepUpDays\": 1,\n    \"viewWindowDays\": 1,\n    \"minQualifyingViews\": 0,\n    \"maxPayoutPerPublicationCents\": 10000,\n    \"maxPayoutPerCreatorCents\": 10000,\n    \"publicationBonusCents\": 0,\n    \"milestones\": [],\n    \"holdDays\": 7\n  },\n  \"brief\": {\n    \"objective\": \"Example objective\",\n    \"messaging\": \"Example messaging\",\n    \"requiredMentions\": [],\n    \"hashtags\": [],\n    \"prohibitedClaims\": [],\n    \"angles\": [],\n    \"lengthGuidance\": \"Example lengthGuidance\",\n    \"minSeconds\": 1,\n    \"maxSeconds\": 1,\n    \"aspectRatio\": \"9:16\",\n    \"editingRequirements\": \"Example editingRequirements\",\n    \"platformNotes\": {},\n    \"disclosure\": \"Example disclosure\",\n    \"publicationInstructions\": \"Example publicationInstructions\",\n    \"exampleUrls\": []\n  },\n  \"currency\": \"USD\",\n  \"budgetCents\": 10000\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2765,7 +2765,7 @@
                   ],
                   "variable": []
                 },
-                "description": "Invitations sent for one campaign: to creators, to email addresses, and open links, with their status. `token` is the secret part of the invitation link. Reads only.\n\nOperation `invitations.list` · audience: business · scope: invitations:read · flags: idempotent"
+                "description": "Invitations sent for one campaign: to creators, to email addresses, to social handles (`platform` and `handle`), and open links, with their status. `token` is the secret part of the invitation link (https://clickambassador.com/invite/{token}). Reads only.\n\nOperation `invitations.list` · audience: business · scope: invitations:read · flags: idempotent"
               },
               "response": []
             },
@@ -3674,6 +3674,75 @@
                 }
               },
               "response": []
+            },
+            {
+              "name": "Save the organization's own Anthropic API key",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/organization/ai-key",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organization",
+                    "ai-key"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "AI features run on the organization's own Anthropic key, never on one of ours: with a key saved, a creator's draft is also read for prohibited claims made in other words, and Anthropic bills the key's owner for those few calls. Without a key the drafts are still checked word for word. The key is checked with Anthropic first (a wrong one is refused with `invalid`), stored encrypted, replaces any earlier key and is never returned: organization.get only says `aiKeySet`. Needs a member who manages the organization.\n\nOperation `organization.ai_key.set` · audience: business · scope: organization:write · flags: mutates, idempotent",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"apiKey\": \"Example apiKey\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Remove the organization's Anthropic API key",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/organization/ai-key",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organization",
+                    "ai-key"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Deletes the stored key. From then on drafts are checked for prohibited claims word for word only, and nothing more is billed to the key. Checks already made stay on their drafts.\n\nOperation `organization.ai_key.remove` · audience: business · scope: organization:write · flags: mutates, idempotent, destructive"
+              },
+              "response": []
             }
           ]
         },
@@ -4215,6 +4284,18 @@
                     {
                       "key": "platform",
                       "value": "tiktok",
+                      "disabled": true
+                    },
+                    {
+                      "key": "creatorId",
+                      "value": "00000000-0000-4000-8000-000000000000",
+                      "description": "Library only: one creator's clips",
+                      "disabled": true
+                    },
+                    {
+                      "key": "angle",
+                      "value": "Example angle",
+                      "description": "Library only: clips that take this one of the brief's angles",
                       "disabled": true
                     },
                     {
@@ -7975,7 +8056,7 @@
                 "description": "Registers a clip the creator has already published, so its views start earning. The creator must be an active participant of the campaign, the link must be on one of the campaign's platforms and belong to the chosen account, and a link can be submitted only once by anyone (409 otherwise). Verification against the platform starts right after; the business may review it. Use dry_run=true to check the link without submitting. Costs nothing.\n\nOperation `creator.publications.submit` · audience: creator · scope: content:write · flags: mutates · supports dry_run=true",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"socialAccountId\": \"00000000-0000-4000-8000-000000000000\",\n  \"url\": \"https://example.com/url\",\n  \"description\": \"Example description\",\n  \"evidenceUrl\": \"https://example.com/evidenceUrl\",\n  \"draftId\": \"00000000-0000-4000-8000-000000000000\"\n}",
+                  "raw": "{\n  \"campaignId\": \"00000000-0000-4000-8000-000000000000\",\n  \"socialAccountId\": \"00000000-0000-4000-8000-000000000000\",\n  \"url\": \"https://example.com/url\",\n  \"description\": \"Example description\",\n  \"evidenceUrl\": \"https://example.com/evidenceUrl\",\n  \"angle\": \"Example angle\",\n  \"draftId\": \"00000000-0000-4000-8000-000000000000\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -8057,6 +8138,54 @@
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"description\": \"Example description\",\n  \"evidenceUrl\": \"https://example.com/evidenceUrl\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Give the brand the ad code of a clip, or withdraw it",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/creator/publications/:id/ad-code",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "creator",
+                    "publications",
+                    ":id",
+                    "ad-code"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "description": "In a campaign whose rights include paid ads (`rights.paidAds` on the publication), the brand needs the creator's authorization to run each clip as an ad: on TikTok the Spark Ads code (the clip's Ad settings, Generate code), on Instagram and Facebook the partnership ad code. Send it as `code`; send null to withdraw it. The brand reads it on the publication. Refused (422) where the campaign does not run ads. Moves no money.\n\nOperation `creator.publications.ad_code.set` · audience: creator · scope: content:write · flags: mutates, idempotent",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"Example code\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
