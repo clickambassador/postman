@@ -9,7 +9,7 @@ BASE="${CLICKAMBASSADOR_BASE_URL:-https://clickambassador.com}"
 : "${CAMPAIGN_ID:?set CAMPAIGN_ID}"
 : "${PUBLICATION_ID:?set PUBLICATION_ID}"
 
-# 1. publications.list: List the publications submitted to a clipping campaign
+# 1. publications.list: List the clips creators posted: one campaign's, or the organization's whole library
 curl -sS --fail-with-body -X GET "$BASE/api/v1/publications?campaignId=$CAMPAIGN_ID&status=submitted" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $CLICKAMBASSADOR_API_KEY"
