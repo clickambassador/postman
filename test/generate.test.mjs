@@ -27,7 +27,7 @@ test("a flow that does not fit is refused", () => {
   bad({ op: "campaigns.nope" }, /no such operation/);
   bad({ op: "profile.get" }, /is a creator operation/);
   bad({ op: "campaigns.get" }, /path value "id" missing/);
-  bad({ op: "campaigns.pause", path: { id: "{campaignId}" }, dryRun: true }, /does not support dry_run/);
+  bad({ op: "campaigns.refund", path: { id: "{campaignId}" }, dryRun: true }, /does not support dry_run/);
   bad({ op: "campaigns.fund", path: { id: "{campaignId}" }, body: { amountCents: 10.5 } }, /body/);
   bad({ op: "participations.list", query: {} }, /query "campaignId" is required/);
   bad({ op: "campaigns.create", body: { type: "clipping", name: "n" }, save: { x: "data.nope" } }, /the answer has no data.nope/);
