@@ -1,6 +1,6 @@
 {
   "name": "clickambassador-postman",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Postman collection, .http files and curl examples for the Click Ambassador API, generated from its OpenAPI document",
   "license": "MIT",

@@ -1,7 +1,7 @@
 # Click Ambassador: Postman collection, .http files and curl examples
 
 Try the [Click Ambassador](https://clickambassador.com) API without writing code. Everything here is generated from the
-API's OpenAPI document (version **1.0.0**, 280 operations; snapshot in [`openapi/openapi.json`](openapi/openapi.json)).
+API's OpenAPI document (version **1.0.0**, 279 operations; snapshot in [`openapi/openapi.json`](openapi/openapi.json)).
 
 | What | Where | Covers |
 | --- | --- | --- |
@@ -22,11 +22,11 @@ Create a token at https://clickambassador.com/developers.
 In Postman: **Import**, then paste these two links (from GitHub; the collection is not in the Postman API Network yet):
 
 ```
-https://raw.githubusercontent.com/clickambassador/postman/v0.1.0/clickambassador.postman_collection.json
-https://raw.githubusercontent.com/clickambassador/postman/v0.1.0/clickambassador.postman_environment.json
+https://raw.githubusercontent.com/clickambassador/postman/v0.1.1/clickambassador.postman_collection.json
+https://raw.githubusercontent.com/clickambassador/postman/v0.1.1/clickambassador.postman_environment.json
 ```
 
-Use `main` in place of `v0.1.0` for the newest. Once published: fork it from the Click Ambassador public workspace in
+Use `main` in place of `v0.1.1` for the newest. Once published: fork it from the Click Ambassador public workspace in
 Postman.
 
 For the `.http` files and curl scripts:
@@ -167,8 +167,8 @@ misses a required value or sends a body its schema rejects. Do not edit generate
 Verify a download:
 
 ```sh
-gh release download v0.1.0 --repo clickambassador/postman
-gh attestation verify clickambassador-postman-0.1.0.zip --repo clickambassador/postman
+gh release download v0.1.1 --repo clickambassador/postman
+gh attestation verify clickambassador-postman-0.1.1.zip --repo clickambassador/postman
 ```
 
 ### Publishing to Postman (owner)
