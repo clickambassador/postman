@@ -1,7 +1,7 @@
 # Click Ambassador: Postman collection, .http files and curl examples
 
 Try the [Click Ambassador](https://clickambassador.com) API without writing code. Everything here is generated from the
-API's OpenAPI document (version **1.0.0**, 206 operations; snapshot in [`openapi/openapi.json`](openapi/openapi.json)).
+API's OpenAPI document (version **1.0.0**, 280 operations; snapshot in [`openapi/openapi.json`](openapi/openapi.json)).
 
 | What | Where | Covers |
 | --- | --- | --- |

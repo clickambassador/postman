@@ -5,6 +5,9 @@ document changes; a release is cut when its shape or the tooling changes.
 
 ## Unreleased
 
+- Regenerated from the current API document (280 operations): requests for campaign terms, controls, referral links,
+  budget and pacing, shortlist and rate cards, recruiting, the company page, reports and exports; `dry_run` on the
+  write operations that gained it.
 - Business flow 05 lists participations with status `applied` (creators who applied to an application campaign).
 
 ## 0.1.0
